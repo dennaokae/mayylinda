@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSW Pemesinan Logam — Flashcard, Daftar & Kuis Tokutei Ginou</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='800' fill='white' text-anchor='middle'%3E%E6%A9%9F%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Website belajar interaktif Tokutei Ginou (SSW 1) kategori Pemesinan & Pengolahan Logam (機械金属加工区分) berdasarkan buku resmi JAIM/AOTS: 198 kosakata teknis, 108 soal latihan asli PDF, flashcard, daftar pencarian, ringkasan 10 bab, furigana, dan audio pelafalan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <div class="brand-group">
+          <button id="brandBtn" class="brand-logo" type="button" title="Kembali ke awal">
+            <span class="logo-badge" id="logoBadge">機</span>
+            <div class="brand-text">
+              <span class="brand-title" id="brandTitle">SSW Pemesinan</span>
+              <span class="brand-sub font-jp" id="brandSub">機械金属加工区分</span>
+            </div>
+          </button>
+
+          <button id="moduleSwitchBtn" class="btn-module-switch" type="button">
+            <span id="moduleSwitchIcon" aria-hidden="true">試</span>
+            <span id="moduleSwitchLabel">Buka Soal Ujian PDF</span>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <div class="progress-chip" id="headerProgressChip" title="Total kosakata yang sudah hafal">
+            <span class="font-mono-num" id="headerProgressText">0/198</span>
+            <span class="progress-label">hafal</span>
+          </div>
+
+          <button id="furiganaToggleBtn" class="btn-chip active" type="button" aria-pressed="true" title="Tampilkan atau sembunyikan furigana">
+            <span class="furigana-icon font-jp">あ</span>
+            <span>Furigana</span>
+          </button>
+
+          <button id="themeToggleBtn" class="btn-icon" type="button" aria-label="Aktifkan mode gelap" title="Ganti mode terang/gelap">
+            <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+
+          <button id="backupBtn" class="btn-chip" type="button" title="Unduh cadangan progres (.json)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hide-xs">Backup</span>
+          </button>
+
+          <button id="restoreBtn" class="btn-chip" type="button" title="Pulihkan progres dari file .json">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="hide-xs">Restore</span>
+          </button>
+          <input id="restoreFileInput" type="file" accept="application/json,.json" class="hidden" />
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-container">
+      <!-- TOP BANNER FOR EXAM MODULE -->
+      <section id="examTopBar" class="exam-top-bar card hidden" aria-label="Ringkasan Latihan Soal PDF">
+        <div class="exam-top-info">
+          <div class="exam-top-icon" aria-hidden="true">試</div>
+          <div>
+            <h2>Bank Soal Resmi PDF (JAIM/AOTS 2026)</h2>
+            <p>101 soal Benar/Salah (A/B) + 7 soal pilihan ganda dari 47 set <span class="font-jp">練習問題</span> lengkap dengan <span class="font-jp">解説</span>.</p>
+          </div>
+        </div>
+        <div class="exam-top-actions">
+          <button id="startCbtBtn" class="btn-teal-solid" type="button">
+            Simulasi CBT (30 Soal · 40 Menit)
+          </button>
+        </div>
+      </section>
+
+      <div class="layout-grid">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" role="complementary">
+          <!-- Primary View Navigation -->
+          <nav class="card nav-card" aria-label="Navigasi Mode Belajar">
+            <button class="nav-tab active" data-view="kartu" id="tabKartu" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Kartu</span>
+            </button>
+            <button class="nav-tab" data-view="daftar" id="tabDaftar" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Daftar</span>
+            </button>
+            <button class="nav-tab" data-view="kuis" id="tabKuis" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Kuis</span>
+            </button>
+            <button class="nav-tab" data-view="materi" id="tabMateri" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Materi</span>
+            </button>
+          </nav>
+
+          <!-- Difficulty Filter (Vocab Mode) -->
+          <div id="difficultyPanel" class="card sidebar-section">
+            <div class="sidebar-label">Level Kesulitan</div>
+            <div class="diff-list" id="diffList"></div>
+            <p class="diff-helper" id="diffHelper"></p>
+          </div>
+
+          <!-- Chapter List -->
+          <div class="card sidebar-section chapter-panel">
+            <div class="chapter-panel-header">
+              <span class="sidebar-label">Pilih Bab (1–10)</span>
+              <button id="chapterAllBtn" class="btn-link-sm" type="button">Semua</button>
+            </div>
+            <div class="chapter-list" id="sidebarChapterList"></div>
+          </div>
+        </aside>
+
+        <!-- RIGHT CONTENT AREA -->
+        <section class="content-area" id="contentArea">
+          <!-- VIEWS RENDERED BY app.js -->
+          <div id="viewKartu" class="view-pane"></div>
+          <div id="viewDaftar" class="view-pane hidden"></div>
+          <div id="viewKuis" class="view-pane hidden"></div>
+          <div id="viewMateri" class="view-pane hidden"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <p id="footerSummary">
+        Sumber materi: <strong>製造分野特定技能1号評価試験（機械金属加工区分）学習用参考テキスト</strong> (JAIM/AOTS, edisi Juli 2026) · 198 kosakata teknis · 108 soal latihan resmi PDF · tersimpan lokal di browser.
+      </p>
+    </footer>
+  </div>
+
+  <!-- MODAL: RIWAYAT JAWABAN KUIS -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="historyModalTitle">Riwayat Jawaban Kuis</h3>
+        <button id="closeHistoryModal" class="btn-icon-sm" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-filters" id="historyFilters">
+        <button class="pill-filter active" data-hfilter="all" type="button">Semua</button>
+        <button class="pill-filter" data-hfilter="wrong" type="button">Salah</button>
+        <button class="pill-filter" data-hfilter="correct" type="button">Benar</button>
+      </div>
+      <div class="modal-body" id="historyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- DATA & SCRIPT -->
+  <script src="data/chapters.js"></script>
+  <script src="data/vocab.js"></script>
+  <script src="data/exam_questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
